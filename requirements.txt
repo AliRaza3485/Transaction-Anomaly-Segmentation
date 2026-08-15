@@ -1,0 +1,15 @@
+pandas
+numpy
+scikit-learn
+scipy
+matplotlib
+seaborn
+umap-learn
+tensorflow
+fastapi
+uvicorn
+pydantic
+mlflow
+dvc
+python-dotenv
+pytest

@@ -1,0 +1,77 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+build/
+dist/
+
+# ===== Virtual Environment =====
+venv/
+env/
+ENV/
+.venv/
+
+# ===== Jupyter Notebooks =====
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# ===== Data (DVC tracked, not Git) =====
+data/raw/*
+data/processed/*
+data/external/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/external/.gitkeep
+*.csv
+*.parquet
+*.pkl
+
+# ===== Models (tracked via MLflow/DVC, not Git) =====
+models/*
+!models/.gitkeep
+*.h5
+*.pt
+*.pth
+*.joblib
+
+# ===== MLflow =====
+mlruns/
+mlartifacts/
+
+# ===== DVC =====
+.dvc/cache
+.dvc/tmp
+.dvc/config.local
+
+# ===== Environment Variables / Secrets =====
+.env
+.env.local
+*.pem
+*.key
+
+# ===== Docker =====
+*.log
+
+# ===== OS Files =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== IDE / Editor =====
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ===== Testing =====
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ===== Misc =====
+*.tmp
+*.bak
