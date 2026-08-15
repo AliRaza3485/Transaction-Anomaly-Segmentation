@@ -1,0 +1,36 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# ===== Virtual Environment =====
+venv/
+env/
+.venv/
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+
+# ===== Notebooks output/temp =====
+*.ipynb_checkpoints
+
+# ===== IDE / Editor =====
+.vscode/
+.idea/
+
+# ===== OS Files =====
+.DS_Store
+Thumbs.db
+
+# ===== Logs & temp =====
+*.log
+*.tmp
+*.bak
+
+# ===== MLflow (tracked separately) =====
+mlruns/
+mlartifacts/
+
+# ===== Test cache =====
+.pytest_cache/
+.coverage

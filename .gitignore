@@ -20,12 +20,16 @@ ENV/
 */.ipynb_checkpoints/*
 
 # ===== Data (DVC tracked, not Git) =====
+# ===== Data (DVC tracked, not Git) =====
 data/raw/*
 data/processed/*
 data/external/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !data/external/.gitkeep
+!data/raw/*.dvc
+!data/processed/*.dvc
+!data/external/*.dvc
 *.csv
 *.parquet
 *.pkl
