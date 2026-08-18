@@ -46,14 +46,22 @@ jobs:
       - name: Install DVC (HTTP remote support)
         run: pip install "dvc[http]"
 
-      # DagsHub DVC remote (named `origin`) uses HTTP basic auth. Credentials
-      # are written to .dvc/config.local (never committed) so they don't leak
-      # into git history or workflow logs.
+      # DagsHub DVC remote (named `origin`) uses HTTP basic auth. The username
+      # (ar3080331) is already public in the committed .dvc/config remote URL,
+      # so only the token is secret -- keeping the username out of secrets
+      # removes a silent-empty-string failure mode. Credentials are written to
+      # .dvc/config.local (never committed) so they don't leak into logs.
       - name: Configure DVC remote auth
+        env:
+          DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
         run: |
+          if [ -z "$DAGSHUB_TOKEN" ]; then
+            echo "::error::DAGSHUB_TOKEN secret is empty or not set. Add it under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
           dvc remote modify origin --local auth basic
-          dvc remote modify origin --local user "${{ secrets.DAGSHUB_USERNAME }}"
-          dvc remote modify origin --local password "${{ secrets.DAGSHUB_TOKEN }}"
+          dvc remote modify origin --local user ar3080331
+          dvc remote modify origin --local password "$DAGSHUB_TOKEN"
 
       # The Docker image needs the real artifacts, not just .dvc pointer
       # files, so a failed pull must fail the job rather than let a stale
