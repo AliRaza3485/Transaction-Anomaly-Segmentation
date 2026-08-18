@@ -52,7 +52,7 @@ jobs:
       - name: Configure DVC remote auth
         run: |
           dvc remote modify origin --local auth basic
-          dvc remote modify origin --local user "${{ secrets.DAGSHUB_USER }}"
+          dvc remote modify origin --local user "${{ secrets.DAGSHUB_USERNAME }}"
           dvc remote modify origin --local password "${{ secrets.DAGSHUB_TOKEN }}"
 
       # The Docker image needs the real artifacts, not just .dvc pointer
