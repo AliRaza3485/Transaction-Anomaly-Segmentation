@@ -1,0 +1,67 @@
+# NOTE: src/, api/, models/, data/processed/, and requirements.txt are
+# intentionally NEVER matched below -- they are required at runtime and are
+# copied explicitly in the Dockerfile. Everything else here is dev-time-only
+# or DVC/Git plumbing that the image doesn't need.
+
+# Version control / DVC internals
+.git/
+.dvc/
+.dvcignore
+*.dvc
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Tests - not needed in the runtime image
+tests/
+
+# Notebooks - dev-time only, also large
+notebooks/
+.ipynb_checkpoints/
+
+# Data NOT needed at runtime. data/processed/ is deliberately left
+# unmatched so its runtime artifacts (feature_metadata.json,
+# anomaly_threshold.json, anomaly_scores.parquet) still reach the image.
+data/raw/
+data/interim/
+data/external/
+
+# Large data/processed artifacts the runtime does NOT read (only
+# anomaly_scores.parquet + the two small JSONs are). Excluding these keeps
+# the image ~270 MB smaller. anomaly_scores.parquet is intentionally kept.
+data/processed/features.parquet
+data/processed/cluster_labels.parquet
+data/processed/labels_reference.parquet
+data/processed/embeddings_2d.parquet
+
+# Logs & report images
+*.log
+*.png
+
+# Local dashboard app - not part of the API service
+dashboard/
+frontend/
+
+# Env / secrets - never bake these into the image
+.env
+.env.*
+!.env.example
+
+# Docs / CI
+README.md
+.github/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
