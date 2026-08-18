@@ -1,0 +1,6 @@
+outs:
+- md5: f8d3ac1d35e41c1d746ed4a913dd0deb.dir
+  size: 468368013
+  nfiles: 20
+  hash: md5
+  path: processed

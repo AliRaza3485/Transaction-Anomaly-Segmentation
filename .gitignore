@@ -79,3 +79,4 @@ htmlcov/
 # ===== Misc =====
 *.tmp
 *.bak
+/models
