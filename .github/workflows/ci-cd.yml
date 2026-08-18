@@ -91,3 +91,39 @@ jobs:
             ${{ secrets.DOCKERHUB_USERNAME }}/transaction-anomaly-api:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy to EC2
+    needs: build-and-push
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      # SSH into the EC2 instance, pull the freshly pushed image, and
+      # (re)start the container. The image already carries the HEALTHCHECK
+      # from the Dockerfile, so no extra health flags are needed here.
+      # `--restart unless-stopped` keeps the container alive across instance
+      # reboots. `docker login` supports a private image and is harmless for
+      # a public one. DockerHub creds are forwarded to the remote via `envs`.
+      - name: Deploy to EC2 over SSH
+        uses: appleboy/ssh-action@v1.2.5
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        with:
+          host: ${{ secrets.AWS_EC2_HOST }}
+          username: ${{ secrets.AWS_EC2_USER }}
+          key: ${{ secrets.AWS_EC2_SSH_KEY}}
+          envs: DOCKERHUB_USERNAME,DOCKERHUB_TOKEN
+          script: |
+            set -e
+            IMAGE="${DOCKERHUB_USERNAME}/transaction-anomaly-api:latest"
+            echo "${DOCKERHUB_TOKEN}" | docker login -u "${DOCKERHUB_USERNAME}" --password-stdin
+            docker pull "$IMAGE"
+            docker rm -f transaction-anomaly-api 2>/dev/null || true
+            docker run -d \
+              --name transaction-anomaly-api \
+              --restart unless-stopped \
+              -p 8000:8000 \
+              "$IMAGE"
+            docker image prune -f || true
+            docker logout || true
