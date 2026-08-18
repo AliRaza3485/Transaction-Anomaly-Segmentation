@@ -44,10 +44,11 @@ _autoencoder = keras.models.load_model(config.AUTOENCODER_PATH)
 _reference_scores = pd.read_parquet(
     config.ANOMALY_SCORES_PATH, columns=["if_score", "lof_score", "ae_score"]
 )
-_REF_IF_SORTED = np.sort(_reference_scores["if_score"].to_numpy())
-_REF_LOF_SORTED = np.sort(_reference_scores["lof_score"].to_numpy())
-_REF_AE_SORTED = np.sort(_reference_scores["ae_score"].to_numpy())
+_REF_IF_SORTED = np.sort(_reference_scores["if_score"].to_numpy(dtype=np.float32))
+_REF_LOF_SORTED = np.sort(_reference_scores["lof_score"].to_numpy(dtype=np.float32))
+_REF_AE_SORTED = np.sort(_reference_scores["ae_score"].to_numpy(dtype=np.float32))
 _N_REFERENCE = len(_reference_scores)
+del _reference_scores  # free ~150 MB — only the sorted arrays are needed below
 
 
 def _percentile_rank(sorted_reference: np.ndarray, values: np.ndarray) -> np.ndarray:
